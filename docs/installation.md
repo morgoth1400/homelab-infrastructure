@@ -13,7 +13,7 @@ Install Proxmox VE from the official ISO on the dedicated server. The reference 
 
 Use the Proxmox installation guide for the ISO and initial host network configuration. Installing the hypervisor on a disk erases its existing data; confirm the target disk and preserve any required backups first.
 
-The default Linux bridge, `vmbr0`, connects the Debian virtual machine to the physical LAN. Configure the host with an appropriate stable LAN address. Enable the Proxmox firewall, restrict management access to designated administrative devices and enable MFA as described in [Security](security.md). Confirm local console access before tightening firewall or SSH restrictions.
+The default Linux bridge, `vmbr0`, connects the Debian virtual machine to the physical LAN. Configure the host with an appropriate stable LAN address. Enable the Proxmox firewall, restrict management access to designated administrative devices and enable MFA as described in [Security](security-and-access-control.md). Confirm local console access before tightening firewall or SSH restrictions.
 
 ## 2. Create the Debian virtual machine
 
@@ -53,7 +53,7 @@ The guest agent must be enabled in Proxmox and running inside Debian. Check it w
 systemctl status qemu-guest-agent --no-pager
 ```
 
-Configure SSH public-key authentication for the administrative account on each host. Once a new key-authenticated session has been tested, disable direct root login and password-based authentication in the effective SSH server configuration, including keyboard-interactive authentication where applicable. Validate configuration changes before reloading SSH, and keep a local console or existing administrative session available as a recovery path. See [Security](security.md).
+Configure SSH public-key authentication for the administrative account on each host. Once a new key-authenticated session has been tested, disable direct root login and password-based authentication in the effective SSH server configuration, including keyboard-interactive authentication where applicable. Validate configuration changes before reloading SSH, and keep a local console or existing administrative session available as a recovery path. See [Security](security-and-access-control.md).
 
 ## 4. Install Docker Engine and Docker Compose
 
@@ -251,7 +251,7 @@ sudo tailscale set --advertise-routes=192.168.1.0/24
 
 Verify that forwarding is restricted to the intended traffic, taking Docker's and Tailscale's packet-filtering rules into account. Approve the advertised route in the Tailscale administration console and ensure remote clients accept it where required. No exit node is configured.
 
-Enable MagicDNS and configure AdGuard Home (using Debian's assigned Tailscale address) as the global tailnet nameserver, with DNS override enabled. Use MFA and manual device approval. The private subnet and the account-specific network settings are described in [Networking](networking.md) and [Security](security.md).
+Enable MagicDNS and configure AdGuard Home (using Debian's assigned Tailscale address) as the global tailnet nameserver, with DNS override enabled. Use MFA and manual device approval. The private subnet and the account-specific network settings are described in [Networking](networking.md) and [Security](security-and-access-control.md).
 
 ## 12. Validate the deployment
 

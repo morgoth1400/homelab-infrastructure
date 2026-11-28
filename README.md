@@ -69,7 +69,7 @@ Backup generation and successful VM restoration are distinct from individual app
 | [Deployment guide](docs/installation.md) | Recreate the infrastructure from a clean installation. |
 | [Service management](docs/service-management.md) | Routine Compose operations, updates, networks and persistent storage. |
 | [Networking](docs/networking.md) | DNS, DHCP, HTTPS, internal PKI and private remote access. |
-| [Security and access control](docs/security.md) | Implemented controls, residual risks and hardening decisions. |
+| [Security and access control](docs/security-and-access-control.md) | Implemented controls, residual risks and hardening decisions. |
 | [Storage layout](docs/storage-layout.md) | Persistent data, bind mounts and Docker-managed volumes. |
 | [Backup and disaster recovery](docs/disaster-recovery.md) | Backup schedule, retention, restoration procedures and validation. |
 | [Automation and monitoring](docs/monitoring.md) | Availability checks, Telegram notifications and backup-health monitoring. |

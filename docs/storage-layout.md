@@ -26,7 +26,7 @@ Application deployment configuration and runtime data are stored separately. The
 | Uptime Kuma | Caddy public root CA certificate | `/app/caddy-root.crt` (read-only) |
 | SearXNG | Project-specific configuration file | `/etc/searxng/settings.yml` |
 
-Host timezone files are also mounted by selected services. Homepage mounts the Docker socket at `/var/run/docker.sock` with the read-only bind-mount flag. Its API access remains sensitive, as described in [Security and Access Control](security.md).
+Host timezone files are also mounted by selected services. Homepage mounts the Docker socket at `/var/run/docker.sock` with the read-only bind-mount flag. Its API access remains sensitive, as described in [Security and Access Control](security-and-access-control.md).
 
 ## Docker-managed volumes
 
