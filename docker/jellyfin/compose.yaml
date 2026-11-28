@@ -1,0 +1,26 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    restart: unless-stopped
+    volumes:
+    - /srv/appdata/jellyfin/config:/config
+    - /srv/appdata/jellyfin/cache:/cache
+    - /srv/media/movies:/media/movies
+    - /srv/media/series:/media/series
+    networks:
+    - proxy
+    user: 1000:1000
+    security_opt:
+    - no-new-privileges:true
+    environment:
+      TZ: Europe/Madrid
+    labels:
+      homepage.group: Media
+      homepage.name: Jellyfin
+      homepage.icon: jellyfin.png
+      homepage.href: https://jellyfin.home.arpa
+      homepage.description: Movies and TV shows
+networks:
+  proxy:
+    external: true

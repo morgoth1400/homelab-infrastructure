@@ -1,0 +1,11 @@
+[Unit]
+Description=Report %i backup health to Uptime Kuma
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/homelab-backup-health/%i.env
+ExecStart=/usr/bin/python3 /usr/local/sbin/backup-healthcheck.py %i
+TimeoutStartSec=90

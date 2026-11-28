@@ -1,0 +1,15 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:v0.107.79
+    container_name: adguardhome
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+    - /srv/appdata/adguardhome/work:/opt/adguardhome/work
+    - /srv/appdata/adguardhome/conf:/opt/adguardhome/conf
+    labels:
+      homepage.group: Infrastructure
+      homepage.name: AdGuard Home
+      homepage.icon: adguard-home.png
+      homepage.href: http://adguard.home.arpa
+      homepage.description: DNS and ad blocking

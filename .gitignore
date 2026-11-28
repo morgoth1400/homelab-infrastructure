@@ -1,0 +1,26 @@
+# Local environment / private exports
+.env
+.env.*
+!.env.example
+*.local.json
+workflows/private/
+.DS_Store
+__pycache__/
+*.py[cod]
+scripts/proxmox.env
+scripts/debian.env
+
+# Private deployment settings and generated backup artifacts
+*.env
+!*.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.db
+*.sqlite*
+*.tar.gz
+*.sql.gz
+*.vma.zst
+*.sha256
+backups/

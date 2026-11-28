@@ -1,0 +1,45 @@
+adguard.home.arpa {
+	tls internal
+	reverse_proxy 192.168.1.190:3000
+}
+
+jellyfin.home.arpa {
+	tls internal
+	reverse_proxy jellyfin:8096
+}
+
+vaultwarden.home.arpa {
+	tls internal
+	reverse_proxy vaultwarden:80
+}
+
+homepage.home.arpa {
+	tls internal
+	reverse_proxy homepage:3000
+}
+
+
+immich.home.arpa {
+	tls internal
+	reverse_proxy immich_server:2283
+}
+
+qbittorrent.home.arpa {
+	tls internal
+	reverse_proxy qbittorrent:8080
+}
+
+trilium.home.arpa {
+	tls internal
+	reverse_proxy trilium:8080
+}
+
+n8n.home.arpa {
+	tls internal
+	reverse_proxy n8n:5678
+}
+
+uptime-kuma.home.arpa {
+    tls internal
+    reverse_proxy uptime-kuma:3001
+}

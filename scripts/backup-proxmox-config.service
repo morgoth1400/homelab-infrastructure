@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up Proxmox host configuration
+RequiresMountsFor=/mnt/backup-usb
+After=pve-cluster.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/backup-proxmox-config.sh

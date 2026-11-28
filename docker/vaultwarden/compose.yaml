@@ -1,0 +1,26 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.4
+    container_name: vaultwarden
+    restart: unless-stopped
+    volumes:
+    - /srv/appdata/vaultwarden:/data
+    networks:
+    - proxy
+    security_opt:
+    - no-new-privileges:true
+    environment:
+      DOMAIN: https://vaultwarden.home.arpa
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      SIGNUPS_ALLOWED: 'true'
+      WEBSOCKET_ENABLED: 'true'
+      LOG_LEVEL: warn
+    labels:
+      homepage.group: Security
+      homepage.name: Vaultwarden
+      homepage.icon: vaultwarden.png
+      homepage.href: https://vaultwarden.home.arpa
+      homepage.description: Self-hosted password manager
+networks:
+  proxy:
+    external: true

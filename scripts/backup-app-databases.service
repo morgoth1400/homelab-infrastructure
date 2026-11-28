@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up Vaultwarden and n8n application databases
+RequiresMountsFor=/srv/appdata/vaultwarden /var/lib/docker/volumes/n8n_n8n-data/_data /srv/backups
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/backup-app-databases.sh

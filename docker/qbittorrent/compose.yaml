@@ -1,0 +1,30 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls486
+    container_name: qbittorrent
+    restart: unless-stopped
+    ports:
+    - 6881:6881/tcp
+    - 6881:6881/udp
+    volumes:
+    - /srv/appdata/qbittorrent/config:/config
+    - /srv/media:/media
+    networks:
+    - proxy
+    security_opt:
+    - no-new-privileges:true
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Madrid
+      WEBUI_PORT: '8080'
+      TORRENTING_PORT: '6881'
+    labels:
+      homepage.group: Media
+      homepage.name: qBittorrent
+      homepage.icon: qbittorrent.png
+      homepage.href: https://qbittorrent.home.arpa
+      homepage.description: Downloads
+networks:
+  proxy:
+    external: true

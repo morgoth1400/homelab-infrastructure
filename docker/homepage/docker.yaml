@@ -1,0 +1,2 @@
+docker-local:
+  socket: /var/run/docker.sock

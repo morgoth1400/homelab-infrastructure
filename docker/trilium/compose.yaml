@@ -1,0 +1,22 @@
+# Deploy with `docker compose up -d`.
+services:
+  trilium:
+    image: triliumnext/trilium:v0.107.0
+    # Restart the container unless it was stopped by the user
+    restart: unless-stopped
+    networks:
+    - proxy
+    volumes:
+      # Persist notes and application state outside the Compose directory.
+      - /srv/appdata/trilium:/home/node/trilium-data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    labels:
+      homepage.group: Documentation
+      homepage.name: TriliumNext
+      homepage.icon: trilium.png
+      homepage.href: https://trilium.home.arpa
+      homepage.description: Wiki
+networks:
+  proxy:
+    external: true
